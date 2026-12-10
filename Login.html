@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+
+
+</style>
+<body>
+    <header>
+        
+    </header>
+    <div class="login">
+   <form action="" method="post">
+    <p>Username:</p>
+    <input type="text   " id="uname" required><br><br>
+    <P>Password:</P>
+    <input type="password"  id="pass" required><br><br>
+  <button  type="submit" id="login1"  onclick="login()">Login</button>
+    <p id="message"></p>
+</form>
+    </div>
+<script>
+    const username = "admin";
+    const password = "admin";
+    const unameInput = document.getElementById('uname');
+    const passInput = document.getElementById('pass');
+    
+    const loginButton = document.getElementById('login1');
+    const message = document.getElementById('message');
+       
+       attempt = 3;
+    function login() {
+     var username = document.getElementById("uname").value;
+        var password = document.getElementById("pass").value;
+
+        if (uname === username && pass === password) {
+            alert("Login successful!");
+            window.location.href = "index.html";
+        } else {
+          attempt--;
+            message.textContent = "Invalid username or password. Attempts left: " + attempt;
+            if (attempt === 0) {
+                loginButton.disabled = true;
+                message.textContent = "You have exceeded the maximum number of attempts.";
+            document.getElementById("login1").disabled = true;
+    
+            
+            }
+        }
+    
+    }
+</script>
+</body>
+</html>
