@@ -14,45 +14,49 @@
         
     </header>
     <div class="login">
-   <form action="" method="post">
-    <p>Username:</p>
-    <input type="text   " id="uname" required><br><br>
-    <P>Password:</P>
-    <input type="password"  id="pass" required><br><br>
-  <button  type="submit" id="login1"  onclick="login()">Login</button>
-    <p id="message"></p>
-</form>
+        <form id="loginForm">
+            <p>Username:</p>
+            <input type="text" id="uname" required><br><br>
+            <p>Password:</p>
+            <input type="password" id="pass" required><br><br>
+            <button type="submit" id="login1">Login</button>
+            <p id="message"></p>
+        </form>
     </div>
 <script>
-    const username = "admin";
-    const password = "admin";
+    const validUsername = "admin";
+    const validPassword = "admin";
+    let attempts = 3;
+
+    const loginForm = document.getElementById('loginForm');
     const unameInput = document.getElementById('uname');
     const passInput = document.getElementById('pass');
-    
     const loginButton = document.getElementById('login1');
     const message = document.getElementById('message');
-       
-       attempt = 3;
-    function login() {
-     var username = document.getElementById("uname").value;
-        var password = document.getElementById("pass").value;
 
-        if (uname === username && pass === password) {
+    loginForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const enteredUsername = unameInput.value.trim();
+        const enteredPassword = passInput.value;
+
+        if (enteredUsername === validUsername && enteredPassword === validPassword) {
             alert("Login successful!");
-            window.location.href = "index.html";
-        } else {
-          attempt--;
-            message.textContent = "Invalid username or password. Attempts left: " + attempt;
-            if (attempt === 0) {
-                loginButton.disabled = true;
-                message.textContent = "You have exceeded the maximum number of attempts.";
-            document.getElementById("login1").disabled = true;
-    
-            
-            }
+            window.location.href = "Portfolio.html";
+            return;
         }
-    
-    }
+
+        attempts--;
+
+        if (attempts > 0) {
+            message.textContent = "Invalid username or password. Attempts left: " + attempts;
+        } else {
+            loginButton.disabled = true;
+            unameInput.disabled = true;
+            passInput.disabled = true;
+            message.textContent = "You have exceeded the maximum number of attempts.";
+        }
+    });
 </script>
 </body>
 </html>
